@@ -1,0 +1,58 @@
+{
+  "name": "@richardmcquiston01/mdsect",
+  "version": "0.1.0",
+  "description": "CLI for Markdown docs with a top menu, Back to Top links, and a Back to README footer. Add, move, remove, and check sections.",
+  "keywords": [
+    "markdown",
+    "readme",
+    "cli",
+    "documentation",
+    "table-of-contents",
+    "docs"
+  ],
+  "author": "Richard McQuiston <richard.mcquiston01@gmail.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/RichardMcQuiston01/mdsect#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RichardMcQuiston01/mdsect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RichardMcQuiston01/mdsect/issues"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://ko-fi.com/P1V529Z7ZP"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mdsect": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/mdsect.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,168 @@
+# Features
+
+[Back to README](./README.md)
+
+| [Two Views](#two-views) | [Live Scanning](#live-scanning) | [Moving Around](#moving-around) | [Right-Click Menu](#right-click-menu) | [Deleting Items](#deleting-items) | [Cleanup Suggestions](#cleanup-suggestions) | [Exporting for an AI Assistant](#exporting-for-an-ai-assistant) | [How Sizes Are Counted](#how-sizes-are-counted) | [Drives](#drives) |
+
+## Two Views
+
+The app shows the current folder in two ways at once.
+
+**List view (left).**
+Each row shows a name and a size, sorted from largest to smallest.
+A thin bar under the name shows how much of the folder that item uses.
+Folders have a blue folder icon, and files have a gray page icon.
+Names that are too long end with `...`.
+
+**Treemap view (right).**
+Each item is a tile, and the tile's area matches its size.
+Folders get a color based on their name, so a folder keeps its color while the scan runs.
+Files are gray.
+Big tiles show the name and size.
+Hover over any tile to see its name and size in a small box.
+
+[Back to Top](#features)
+
+## Live Scanning
+
+The scan runs in the background, so the window stays quick to use.
+Each file and folder shows up as soon as the scan finds it.
+Folder sizes grow as their contents are counted.
+The views refresh four times a second while the scan runs.
+
+The line under the path at the top shows the progress:
+
+- `Scanning...` with the number of items and the total size so far.
+- `Done` with the final numbers when the scan finishes.
+
+You can click into a folder before the scan is done and watch it fill in.
+
+[Back to Top](#features)
+
+## Moving Around
+
+- Click a folder's row or tile to open it.
+- Click **Up** to go back one level.
+- Click any folder name in the path at the top to jump back to it.
+- To hide small files, click **Settings** and pick a size under **Hide files smaller than**. Hidden files still count toward folder sizes.
+- The buttons along the top show icons, and each one's name pops up when the mouse rests on it. To show names instead, or both, click **Settings** and pick under **Button type**.
+- The bottom of **Settings** has an **About** line with a **GitHub** link that opens this project's page in your browser.
+- Click **Export** to save a summary of the open folder for an AI assistant. See [Exporting for an AI Assistant](#exporting-for-an-ai-assistant).
+- Click **Rescan Folder**, or press F5, to scan only the open folder again. The rest of the drive keeps its sizes, so this is much faster than a full rescan.
+- Click **Rescan Drive** to scan the whole drive again.
+- Click **Change Drive** to go back to the drive list.
+
+[Back to Top](#features)
+
+## Right-Click Menu
+
+Right-click any row in the list or any tile in the treemap.
+The menu shows the item's name at the top, then these choices:
+
+| Choice | Shown for | What it does |
+|---|---|---|
+| **Open Folder** | Folders | Opens the folder in File Explorer. |
+| **Open Containing Folder** | Files | Opens the file's folder in File Explorer, with the file selected. |
+| **Copy Path** | Both | Copies the item's full path, such as `C:\Program Files\Windows Kits`, so you can paste it elsewhere. |
+| **Delete (to Recycle Bin)** | Both | Asks you to confirm, then moves the item to the Recycle Bin. |
+
+While a scan is running, Delete is grayed out and reads **Delete (after the scan finishes)**.
+On Linux and macOS, it reads **Delete (Windows only)**.
+
+To close the menu, press Esc or click anywhere else.
+
+[Back to Top](#features)
+
+## Deleting Items
+
+Delete always asks first.
+The confirm box shows the item's name, type, size, and full path.
+Click **Move to Recycle Bin** to go ahead, or **Cancel** to stop.
+
+After you confirm:
+
+1. The app moves the item to the Recycle Bin in the background. Windows may show its own progress window.
+2. If the item cannot go to the Recycle Bin, Windows asks before deleting it for good. For example, it may be too large, or the drive may not have a Recycle Bin.
+3. When the item is gone, it leaves both views. Its size is taken off every folder above it, so you do not need to rescan.
+4. A message at the bottom of the window says what happened.
+
+Space is only freed when you empty the Recycle Bin.
+The `$Recycle.Bin` folder in the views does not grow until you rescan.
+
+If only part of a folder could be moved, the app says so and asks you to rescan.
+This can happen when files are in use or protected by Windows.
+The app does not guess the new sizes.
+
+[Back to Top](#features)
+
+## Cleanup Suggestions
+
+Click **Analyze** in the top bar after a scan finishes.
+DiskMosaic checks the whole scan against a list of folders it knows about, with no AI and nothing sent anywhere, and lists what it finds, largest first within each group:
+
+| Label | Meaning | Examples |
+|---|---|---|
+| **Safe to clear** | Caches and temporary files. Programs download or rebuild them when needed. | The Recycle Bin; temporary files (yours and Windows'); Temporary Internet Files; browser caches (Chrome, Edge, Brave and Firefox, combined into one line); thumbnails; the DirectX shader cache; error reports and crash dumps; Windows Update downloads; `Windows.old`; npm, Yarn, pnpm, Bun, pip, uv, NuGet, Go and Gradle caches |
+| **Review first** | May hold something you want. | Linux (WSL) disks, Docker's disk, old Node versions under nvm, `node_modules` folders (combined into one line), Downloads, and folders of 1 GB or more where no file has changed in two years |
+| **Leave alone** | Windows needs these. They are listed so they aren't deleted by hand. | `Windows\Installer`, `Windows\WinSxS` |
+
+Each suggestion shows its size, where it is, and what to do. The buttons on it show icons, text or both, following **Button type** in **Settings**; with icons only, rest the mouse on a button to see its name.
+
+- **Open Disk Cleanup**, **Open Storage Settings** or **Empty Recycle Bin** starts the Windows tool that clears it. Emptying the Recycle Bin asks you to confirm first. An **Open Disk Cleanup** button is also at the top of the list, since Disk Cleanup clears several of these at once.
+- **Copy Command** copies the command that clears it, such as `npm cache clean --force`, to paste into a terminal.
+- **Open Folder** opens it in File Explorer.
+- **Show in DiskMosaic** closes the list and opens that folder in the main view.
+
+The top of the list says how much is safe to clear in total.
+Suggestions smaller than 100 MB are left out, except the Recycle Bin, temporary files, Temporary Internet Files and error reports, which show from 20 MB because Windows clears them in one click.
+After cleaning up, click **Rescan Drive** to update the sizes.
+DiskMosaic never deletes anything from this list itself.
+
+[Back to Top](#features)
+
+## Exporting for an AI Assistant
+
+A scan can hold millions of files, which is too much to paste into a chat.
+**Export** saves a short summary of the open folder that an AI assistant can read and give cleanup advice on.
+
+1. Open the folder you want advice on, for example `C:\Users`.
+2. Wait for the scan to finish, then click **Export**.
+3. The app saves `diskmosaic-export-<folder>-<date>.json` next to the app and shows it in File Explorer.
+4. Attach or paste the file into an AI assistant and ask what is safe to remove or move.
+
+The file contains:
+
+- Every folder of 100 MB or more, nested, with its size and its file and folder counts.
+- The files of 10 MB or more in each of those folders, up to 15 per folder, with their modified dates.
+- The newest modified date of any file inside each folder. An old date suggests the folder is no longer used.
+- The five file types that take the most space in each folder, such as `.log` or `.iso`.
+- Totals for everything smaller, so the numbers still add up.
+
+The file holds folder and file names. Check it before sharing if a name could be private.
+
+Refresh the folder before exporting if you changed files since the scan.
+
+[Back to Top](#features)
+
+## How Sizes Are Counted
+
+- A file's size is its real length in bytes. A folder's size is the total of everything inside it.
+- Shortcuts to other folders, called links or junctions, are not followed. This stops loops and double counting. For example, `Documents and Settings` on drive C shows as `0 B`.
+- Folders you do not have permission to open count as empty.
+- Windows keeps some system files locked, like `pagefile.sys`, `hiberfil.sys`, and `swapfile.sys`. The app still finds their real size, because these files are often the largest on the drive.
+
+[Back to Top](#features)
+
+## Drives
+
+- On Windows, the app lists every drive letter from `A:\` to `Z:\` that it can open.
+- On Linux, it lists `/` plus any folders under `/media` and `/mnt`.
+- On macOS, it also lists the folders under `/Volumes`.
+- A banner along the bottom links to the author's Ko-fi page. It is taller for the first few seconds after the app starts, then shrinks.
+- The drive buttons grow when there are only a few drives and shrink when there are many, so they fit the window.
+
+[Back to Top](#features)
+
+---
+
+[Back to README](./README.md)
