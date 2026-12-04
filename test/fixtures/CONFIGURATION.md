@@ -1,0 +1,116 @@
+# Configuration
+
+[Back to README](./README.md)
+
+| [Settings Window](#settings-window) | [Font](#font) | [Text Size](#text-size) | [Small Files](#small-files) | [Button Type](#button-type) | [Settings File](#settings-file) |
+
+## Settings Window
+
+Click **Settings** to open it.
+The button is on the drive list screen and in the top bar while you browse.
+
+Each choice takes effect right away.
+A preview line shows how text will look.
+To close the window, click **Done**, press Esc, or click outside it.
+
+[Back to Top](#configuration)
+
+## Font
+
+Pick one of three fonts. Arial is the default.
+
+| Choice | File used on Windows |
+|---|---|
+| Arial | `arial.ttf` |
+| Times New Roman | `times.ttf` |
+| Courier | `cour.ttf` (Courier New) |
+
+On Windows, the app loads these from the Windows `Fonts` folder.
+On Linux, it uses the Liberation fonts, which have the same letter widths as these fonts. If those are missing, it uses DejaVu.
+
+If the font file cannot be found, the app uses raylib's built-in font.
+The settings window then says `Font file not found - using the built-in font`.
+The built-in font only has basic English letters, so other letters show as `?`.
+
+[Back to Top](#configuration)
+
+## Text Size
+
+| Choice | Size |
+|---|---|
+| Smaller | 80% of normal |
+| Normal | The default size |
+| Larger | 120% of normal |
+
+The whole layout grows or shrinks with the text, including rows, buttons, and icons.
+
+The app also follows your display's scale setting.
+On a laptop set to 150% or 200% in Windows display settings, everything is drawn that much larger, so `Normal` looks the same size as on an ordinary monitor.
+
+The first time a size is used, the app draws each letter at that exact size.
+This keeps text sharp, but it can cause a short pause after you change a setting.
+
+[Back to Top](#configuration)
+
+## Small Files
+
+Under **Hide files smaller than**, pick `Off`, `1 MB`, `10 MB`, `100 MB`, or `1 GB`. `Off` is the default.
+
+Files below the size you pick leave the list and the treemap. Folders always stay.
+
+The filter only changes what is shown.
+Hidden files are still scanned and still count toward every folder's size, so it does not make a scan faster.
+The line under the path says how many files are hidden in the open folder.
+
+[Back to Top](#configuration)
+
+## Button Type
+
+Under **Button type**, pick what the buttons along the top show.
+
+| Choice | What you see |
+|---|---|
+| `Icon Only` | A small picture on each button. Rest the mouse on a button to see its name. This is the default. |
+| `Text Only` | The name of each button, with no picture. |
+| `Both` | The picture and the name. |
+
+The same choice applies to the **Copy Command**, **Open Folder**, **Show in DiskMosaic**, **Open Disk Cleanup** and **Close** buttons in the Cleanup Suggestions list.
+Other dialog buttons, such as **Done**, **Cancel** and **Empty Recycle Bin**, always show text.
+
+[Back to Top](#configuration)
+
+## Settings File
+
+Your choices are saved in `diskmosaic.ini`, in the same folder as the app.
+After a normal build, that is `zig-out\bin\diskmosaic.ini`.
+
+The app used to be called `diskviz`. If it finds an old `diskviz.ini` and no `diskmosaic.ini`, it reads the old file, so your choices carry over.
+
+The file looks like this:
+
+```ini
+# DiskMosaic settings
+font=arial
+size=normal
+min_size=off
+buttons=icon
+```
+
+| Key | Allowed values |
+|---|---|
+| `font` | `arial`, `times`, `courier` |
+| `size` | `smaller`, `normal`, `larger` |
+| `min_size` | `off`, `mb1`, `mb10`, `mb100`, `gb1` |
+| `buttons` | `icon`, `text`, `both` |
+
+You can edit the file by hand while the app is closed.
+A value the app does not know is ignored, and that setting uses its default.
+Delete the file to go back to all defaults.
+
+The file is listed in `.gitignore`, so your settings never end up in the repo.
+
+[Back to Top](#configuration)
+
+---
+
+[Back to README](./README.md)
